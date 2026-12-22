@@ -177,6 +177,7 @@ print(5**3)
 print(abs(5-7))
 import math
 from random import random
+from unittest import case
  #rounding numbers
 price=68.0772150000
 print(round(price))
@@ -306,8 +307,77 @@ else:
      print(grade)
 
      #case match
- match country:
+country = "Ghana"  
+if country == "United states" :
+     print ("US") 
+elif country == "India":
+     print ("IN")
+elif  country== "Germany":
+     print ("DE")
+elif country== "Nigeria" :
+     print ("NIG")
+else :
+     print( "Unknown Country")
+
+match country:
      case "united states" | "USA" :
          print ("US")
-     case  
+     case "India" :
+          print ("IN")
+     case  "Egypt" :
+          print ("EG")
+     case  "Germany" :
+          print ("DE")
+     case  "Nigeria" :
+          print ("NIG")
+     case  _:
+          print ("Unknown Country")
 
+# challenge
+email= "olawale@gmail.com"
+# clean the string
+email= email.strip()
+# email must not be empty
+if email== "":
+     print ( "email cannot be empty")
+# email must contain a '.' and '@'  ` ,m`
+elif not('.' in email and '@' in email):
+     print ("email must contain . and @")
+# email must contain only one '@' symbol
+elif email.count( '@')  !=1 :
+     print (" email must contain only one @.")
+# email must end with '.com', '.org', or '.net'
+elif not email.endswith(('.com', '.org', '.net')):
+     print ("email must end with .com,.org,.net")
+# email must not be longer than 254 characters
+elif len(email) > 254:
+     print ("email must not be longer than 254 characters")
+# email must start and end with letters or digits
+elif not (email[0].isalnum() and email[-1].isalnum()):
+     print ("email must start and end with letters or digits")
+else:
+     print ("email is valid")
+     
+#loops
+items="apple" 
+for item in items:
+    print(f" {item}")
+
+    for number in range (5):
+        print(f"round{number}")
+for number in range (1,6):
+    print(f"round{number}")
+for number in range (1,11,2):
+    print(f"round{number}")
+# for use case real life application
+score = [90, 80, 70, 60, 50]
+total=0
+for score in score:
+     total += score
+     print ("current total:", total)
+print ("final total:", total) 
+
+files=["research.csv", "data.csv", "data.json", "data.xml" ]
+for file in files:
+   file= file.strip().lower()
+print(f"processsing {file}")
